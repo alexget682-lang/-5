@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <title>የስልጠና መድረክ</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="app" class="card">
+    <h1>ወደ ፅዳት ስልጠና ማዕከል በደህና መጡ</h1>
+    <input id="nameInput" placeholder="ስምዎን ያስገቡ">
+    <button onclick="startTraining()">ስልጠናውን ይጀምሩ</button>
+</div>
+
+<script>
+    function startTraining() {
+        const name = document.getElementById('nameInput').value;
+        if(!name) return alert('እባክዎ ስምዎን ያስገቡ');
+        
+        document.getElementById('app').innerHTML = `
+            <h2>ምዕራፍ 1: የቆሻሻ አያያዝ</h2>
+            <iframe width="100%" height="300" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+            <p>የ 2000 ገጽ ሰነድ ማጠቃለያ እዚህ ይኖራል...</p>
+            <button onclick="takeQuiz()">ፈተናውን ይውሰዱ</button>
+        `;
+    }
+
+    function takeQuiz() {
+        document.getElementById('app').innerHTML = `
+            <h2>መውጫ ፈተና</h2>
+            <p>1. የቆሻሻ መለያየት ጥቅም ምንድነው?</p>
+            <button onclick="finish()">ውጤት ያረጋግጡ</button>
+        `;
+    }
+
+    function finish() {
+        alert("እንኳን ደስ አላችሁ! ሰርተፍኬት ይፈጠራል...");
+        // እዚህ ሰርተፍኬት ማመንጫውን መጫን ይቻላል
+    }
+</script>
+</body>
+</html>
